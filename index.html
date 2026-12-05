@@ -320,7 +320,32 @@ footer a{color:var(--light)}
  /* contact */
  .cl{padding:18px 20px;border-radius:18px}
  .cl b{font-size:20px}
+ /* phone polish: top bar */
+ .nav .wrap{gap:0;padding-top:12px;padding-bottom:8px}
+ .brand b{font-size:22px}
+ .brand span{font-size:clamp(8.6px,2.45vw,10px);letter-spacing:.03em;margin-top:5px;color:var(--light)}
+ .links{margin:6px -8px 0}
+ .links a{padding:7px 8px;font-size:11.5px;letter-spacing:.05em}
+ /* phone polish: hero */
+ .edu{font-size:12px;letter-spacing:.1em;line-height:1.7;margin-top:20px}
+ .roles{font-size:13px;line-height:1.6;align-items:flex-start;min-height:4.8em;margin-top:14px}
+ .roles::before{flex:none;width:22px;margin-top:.8em}
+ .hstats{gap:10px;margin-top:26px}
+ .hstats div{padding:16px 10px;border-radius:16px}
+ .hstats b,.hstats b.word{font-size:28px;line-height:1.1;white-space:normal}
+ .hstats b.word{font-size:24px;line-height:1.25}
+ .hstats span{font-size:13px;margin-top:6px;line-height:1.4}
+ #home{padding-bottom:110px}
+ .cue{bottom:24px}
+ /* phone polish: company icons get breathing room */
+ .track .beam{top:24px}
+ .orb .o{width:38px;height:38px}
+ .orb .o img{width:30px;height:30px}
+ .orb.on .o{transform:scale(1.06);box-shadow:0 0 0 3px rgba(167,123,255,.25),0 0 16px rgba(167,123,255,.6)}
+ .orb .d{font-size:10px;line-height:1.35}
+ section{padding-top:120px}
 }
+@media (max-width:380px){.links a{padding:7px 5px;font-size:11px;letter-spacing:.03em}}
 @media (hover:none){.peek{display:none}}
 @media (prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
@@ -353,10 +378,10 @@ footer a{color:var(--light)}
   <div class="edu">B.TECH 2016 | IIT GUWAHATI | CHEMICAL SCIENCE &amp; TECHNOLOGY</div>
   <div class="roles" aria-live="off"><span id="role"></span><span class="cur"></span></div>
   <div class="hstats">
-    <div><b data-n="9" data-suf="+">9+</b><span>years in consumer tech &amp; fintech</span></div>
+    <div><b data-n="9" data-suf="+">9+</b><span>Years in consumer tech &amp; fintech</span></div>
     <div><b data-n="400" data-suf="+">400+</b><span>Telecollections team led at Navi</span></div>
-    <div><b data-n="30" data-pre="$" data-suf="M">$30M</b><span>ARR built at Zomato, North East</span></div><div class="wide"><b class="word">Best in Class</b><span>input metrics among tier 2 cities at CARS24, North East</span></div>
-    <div><b class="word">Multiple</b><span>apps for daily use built and live</span></div>
+    <div><b data-n="30" data-pre="$" data-suf="M">$30M</b><span>ARR built at Zomato, North East</span></div><div class="wide"><b class="word">Best In Class</b><span>Input metrics among tier 2 cities at CARS24, North East</span></div>
+    <div><b class="word">Multiple</b><span>Apps for daily use built and live</span></div>
   </div>
 </div>
 <a class="cue" href="#education" aria-label="Scroll to education"><i></i>SCROLL</a>
@@ -364,7 +389,7 @@ footer a{color:var(--light)}
 
 <section id="education"><div class="wrap">
   <div class="tag rv"><b>Education</b></div>
-  <h2 class="rv">Where I learned</h2>
+  <h2 class="rv">Where I Learned</h2>
   <p class="sub rv">I am an IIT Guwahati engineering graduate and a Lean Six Sigma Green Belt holder from KPMG, with skills built over 9+ years of running consumer and fintech businesses</p>
   <div class="ecard acad rv">
     <div class="ehead"><h3>Academic Excellence</h3><span class="badge">Degree &amp; Certification</span></div>
@@ -397,8 +422,8 @@ footer a{color:var(--light)}
 </div></section>
 
 <section id="experience"><div class="wrap">
-  <div class="tag rv"><b>Professional experience</b></div>
-  <h2 class="rv">Where I've built</h2>
+  <div class="tag rv"><b>Professional Experience</b></div>
+  <h2 class="rv">Where I've Built</h2>
   <p class="sub rv">I have worked across sectors, from food delivery and used cars to my own startup and fintech, and I love building teams, managing performance, fixing workflows and growing consumer and fintech businesses</p>
   <div class="track rv" id="track"><div class="in"><div class="beam"></div></div></div>
   <div class="panel rv">
@@ -409,7 +434,7 @@ footer a{color:var(--light)}
 
 <section id="projects"><div class="wrap">
   <div class="ptop">
-    <div><div class="tag rv"><b>Projects</b></div><h2 class="rv">What I'm building</h2><p class="sub rv">I am building 9 apps that each solve one everyday problem, from money and insurance to dating, travel, jobs and food</p></div>
+    <div><div class="tag rv"><b>Projects</b></div><h2 class="rv">What I'm Building</h2><p class="sub rv">I am building 9 apps that each solve one everyday problem, from money and insurance to dating, travel, jobs and food</p></div>
     <div class="filters rv" id="filters" role="group" aria-label="Filter projects"></div>
   </div>
   <div class="tiles" id="rows"></div>
@@ -417,7 +442,7 @@ footer a{color:var(--light)}
 
 <section id="contact"><div class="wrap">
   <div class="tag rv"><b>Contact</b></div>
-  <div class="big-cta rv">Let's build<br><span>for India.</span></div>
+  <div class="big-cta rv">Let's Build<br><span>For India</span></div>
   <p class="sub rv" style="margin-inline:auto">I am open to conversations about growth, operations, consumer tech and fintech</p>
   <div class="cgrid">
     <a class="cl rv" href="tel:+919844444205"><small>PHONE</small><b>+91 98444 44205</b><span>The best way to reach me</span></a>
@@ -511,7 +536,7 @@ const watch=()=>$$('.rv:not(.in)').forEach(el=>io.observe(el));watch();
 
 /* ---------- hero roles typing ---------- */
 (()=>{const R=['Multiple Roles @ Navi','Built Collections for Navi from scratch','Built Regional Businesses at Zomato & CARS24','Failed attempt at creating Dwelly, a full stack property management solution','Curious Learner'],el=$('#role');
- if(reduce){el.textContent=R.join(' · ');return}
+ if(reduce){el.textContent=R.join(' | ');return}
  let i=0,j=0,del=false;(function tick(){const w=R[i];el.textContent=w.slice(0,j);if(!del&&j<w.length){j++;setTimeout(tick,55)}else if(!del){del=true;setTimeout(tick,1700)}else if(j>0){j--;setTimeout(tick,22)}else{del=false;i=(i+1)%R.length;setTimeout(tick,300)}})();
 })();
 
