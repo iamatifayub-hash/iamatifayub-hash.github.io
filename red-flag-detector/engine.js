@@ -154,7 +154,7 @@ const TRAITS=[
  {id:'hotcold',name:'Hot & Cold',plain:'Steady replies or vanishing acts',w:2,how:"I look at reply times for people who are instant one day and vanish the next. Slow but steady is fine, and sleep hours don't count"}
 ];
 const INC=['danger','leash','gaslight','eyeroll','guilt','bomb'];
-const WLAB={5:'Deal-breaker',4:'Big deal',3:'Matters',2:'Nice to have'};
+const WLAB={5:'Deal-Breaker',4:'Big Deal',3:'Matters',2:'Nice To Have'};
 
 /* ---------- analysis ---------- */
 const clamp=v=>Math.max(0,Math.min(10,Math.round(v)));
@@ -326,7 +326,7 @@ function analyse(msgs){
       if(tp>=2){const ps=10*Math.min(1,(myPlans/tp)/0.4);score=score===null?ps:0.7*score+0.3*ps}
       if(tp)parts.push(`suggested ${myPlans} of ${tp} plans`);
       score=score===null||solo?null:clamp(score);
-      T.chase={score,num:p.starts,den:ts,line:parts.length?parts.join(' · ').replace(/^./,c=>c.toUpperCase()):'Not enough to judge',
+      T.chase={score,num:p.starts,den:ts,line:parts.length?parts.join(', ').replace(/^./,c=>c.toUpperCase()):'Not enough to judge',
         why:score===null?`Without message times I can't tell who starts chats, and there were too few plans to judge.`:`After a 6-hour quiet spell, ${p.name} ${parts[0]||''}${parts[1]?`, and ${parts[1]}`:''}. A fair share is anything from about 40% up.`,
         ev:plans.filter(m=>m.who===pi).slice(0,4).map(m=>({ctx:null,msg:[m.i],good:true,tag:'Made a plan'}))};
     }
@@ -346,7 +346,7 @@ function analyse(msgs){
       let score=null;
       if(n>=4)score=clamp(10-15*slow.length/n-1*chased.length-(unpred?1.5:0));
       else if(!timed&&chased.length)score=clamp(8-1.5*chased.length);
-      T.hotcold={score,num:fast,den:n,line:n>=4?`Quick replies ${fast} of ${n}`+(slow.length?` · went quiet 6h+ ${times(slow.length)}`:' · no long silences'):timed?'Too few replies to judge':'Needs message times',
+      T.hotcold={score,num:fast,den:n,line:n>=4?`Quick replies ${fast} of ${n}`+(slow.length?`, went quiet 6h+ ${times(slow.length)}`:', no long silences'):timed?'Too few replies to judge':'Needs message times',
         why:n>=4?`${p.name} usually replied in ${fmtMin(median(lats))}. ${slow.length?`${times(slow.length).replace(/^./,c=>c.toUpperCase())} the reply took over 6 hours outside sleep time.`:'No long silences outside sleep time.'}${chased.length?` ${o.name} had to send "hello?" or "you went quiet" ${times(chased.length)}.`:''}${unpred?' The mix of instant replies and long silences reads as hot and cold.':''}`
           :timed?`Too few back-and-forth replies to judge timing.`:`Pasted text has no times. ${chased.length?`${o.name} had to chase for a reply ${times(chased.length)}.`:''}`,
         ev:[...slow.slice(0,4).map(x=>({ctx:x.ctx,msg:x.msg,good:false,tag:`Replied after ${fmtMin(x.d)}`})),...chased.slice(0,3).map(i=>({ctx:i,msg:[],good:false,tag:`${o.name} had to chase`,empty:null}))]};
@@ -434,7 +434,7 @@ function analyse(msgs){
       });
       const h=opp.filter(x=>x.res==='full').length,lt=opp.filter(x=>x.res==='late').length,n=opp.length;
       const score=n?clamp(10*(h+0.8*lt+0.5)/(n+1)-Math.min(4,1.2*defN)):null;
-      T.sorry={score,num:h+lt,den:n,line:n?`Owned it ${h+lt} of ${n} time${n>1?'s':''}${defN?` · defensive ${times(defN)}`:''}`:'Never came up',
+      T.sorry={score,num:h+lt,den:n,line:n?`Owned it ${h+lt} of ${n} time${n>1?'s':''}${defN?`, defensive ${times(defN)}`:''}`:'Never came up',
         why:n?`${o.name} raised a hurt with ${p.name} ${times(n)}. ${h?`${p.name} owned it in the moment ${times(h)}`:`${p.name} never owned it in the moment`}${lt?`, came back later and owned it ${times(lt)}`:''}${n-h-lt?`, and didn't own it at all ${times(n-h-lt)}`:''}.${defN?` Got defensive ${times(defN)} with lines like "${M[defEv[0].i].text.slice(0,40)}".`:''}`:`${o.name} never raised a hurt with ${p.name}, so there was nothing to own.`,
         ev:[...opp.map(x=>({ctx:x.at,msg:x.reply,good:x.res!=='none',tag:x.res==='full'?'Owned it':x.res==='late'?'Owned it later':'Didn\'t own it',empty:x.reply.length?null:'No reply that owns it',hl:x.hit})),...defEv.slice(0,3).map(m=>({ctx:lastFrom(m.i,oi,4)?.i??null,msg:[m.i],good:false,tag:'Defensive'}))]};
     }
@@ -452,7 +452,7 @@ function analyse(msgs){
       const n=rows.length,rp=rows.filter(r=>r.rep).length,swN=rows.filter(r=>r.sw.length).length;
       const score=n?clamp(rows.reduce((a,r)=>a+r.s,0)/n):null;
       const ev=[];rows.forEach(r=>{if(r.sw[0])ev.push({ctx:lastFrom(r.sw[0].i,oi,4)?.i??null,msg:[r.sw[0].i],good:false,tag:'Shut down'});if(r.cr[0])ev.push({ctx:lastFrom(r.cr[0].i,oi,4)?.i??null,msg:[r.cr[0].i],good:false,tag:'Blamed with "always/never"'});if(r.rep)ev.push({ctx:lastFrom(r.rep.m.i,oi,4)?.i??null,msg:[r.rep.m.i],good:true,tag:'Tried to fix it',hl:r.rep.f});else if(r.ist)ev.push({ctx:lastFrom(r.ist.m.i,oi,4)?.i??null,msg:[r.ist.m.i],good:true,tag:'Said how it felt, calmly',hl:r.ist.f})});
-      T.fight={score,num:rp,den:n,line:n?`Tried to fix ${rp} of ${n} fight${n>1?'s':''}${swN?` · shut down in ${swN}`:''}`:'No fights found',
+      T.fight={score,num:rp,den:n,line:n?`Tried to fix ${rp} of ${n} fight${n>1?'s':''}${swN?`, shut down in ${swN}`:''}`:'No fights found',
         why:n?`I found ${n} tense moment${n>1?'s':''} with ${p.name} in ${n>1?'them':'it'}. ${rp?`${p.name} reached out to fix things ${times(rp)}`:`${p.name} never reached out to fix things`}${swN?`, and shut down with "k", "fine" or "whatever" ${times(swN)}`:''}${rows.some(r=>r.ist)?`, and used calm "I felt" lines ${times(rows.filter(r=>r.ist).length)}`:''}.`:`No arguments found in this chat, so there's no fight style to judge.`,
         ev};
     }
@@ -466,7 +466,7 @@ function analyse(msgs){
       const ns=M.filter(m=>m.who===oi&&find(X.noshow,m.n)&&!can.some(c=>c.at<m.i&&m.i-c.at<=4)).map(m=>({at:m.i,kind:"Left them waiting",by:true}));
       const n=Math.max(plans.length+ns.length,can.length+ns.length),bad=can.length+ns.length;
       const score=n?clamp(10*(n-bad-0.3*lat.length+0.5)/(n+1)):null;
-      T.flake={score,num:n-bad,den:n,line:n?`Kept ${Math.max(0,n-bad)} of ${n} plan${n>1?'s':''}${lat.length?` · late ${times(lat.length)}`:''}`:'No plans made',
+      T.flake={score,num:n-bad,den:n,line:n?`Kept ${Math.max(0,n-bad)} of ${n} plan${n>1?'s':''}${lat.length?`, late ${times(lat.length)}`:''}`:'No plans made',
         why:n?`${n} plan${n>1?'s were':' was'} made in the chat. ${can.length?`${p.name} cancelled ${times(can.length)}`:`${p.name} never cancelled`}${ns.length?`, and ${o.name} said they were left waiting ${times(ns.length)}`:''}${lat.length?`, and ran late ${times(lat.length)}`:''}.`:`No plans were made in this chat, so there's nothing to keep or break.`,
         ev:[...can.map(c=>({ctx:lastFrom(c.at,oi,4)?.i??null,msg:[c.at],good:false,tag:c.kind,hl:c.hl})),...ns.map(c=>({ctx:null,msg:[c.at],good:false,tag:`${o.name} was left waiting`,mirror:true})),...lat.map(c=>({ctx:null,msg:[c.at],good:false,tag:c.kind,hl:c.hl})),...plans.filter(x=>x.by===pi).slice(0,2).map(x=>({ctx:null,msg:[x.at],good:true,tag:'Made a plan'}))]};
     }
@@ -483,10 +483,10 @@ function analyse(msgs){
           :`${p.name} never asked who ${o.name} was with, demanded proof, or tried to cut anyone off.${care.length?` Asked "where are you" ${times(care.length)}, but only while ${o.name} was out or unwell, which reads as care.`:''}`,
         ev:[...incEv(a),...tr.slice(0,2).map(x=>({ctx:lastFrom(x.at,oi,4)?.i??null,msg:[x.at],good:true,tag:find(X.where,x.hl||'')?'Asked where, out of care':'Gave space',hl:x.hl}))]};}
     {const a=I.gaslight,s=sum(a),af=a.filter(x=>x.tag.startsWith('Right after')||x.tag.startsWith('Played')).length;
-      T.gaslight={score:clamp(decay(s,3.5)),num:a.length,den:p.n,line:a.length?`${a.length} time${a.length>1?'s':''}${af?`, ${af} right after a hurt`:''}`:'Nothing found',
+      T.gaslight={score:clamp(decay(s,3.5)),num:a.length,den:p.n,line:a.length?times(a.length).replace(/^./,c=>c.toUpperCase())+(af?(af===a.length?(a.length>1?', each right after a hurt':', right after a hurt'):`, ${af} right after a hurt`):''):'Nothing found',
         why:a.length?`${p.name} told ${o.name} they were overreacting, imagining it or making a big deal ${times(a.length)}.${af?` ${af} of those came right after ${o.name} said how they felt, which is when it does the most damage.`:''}`:`${p.name} never waved away ${o.name}'s feelings or memory.`,ev:incEv(a)};}
     {const a=I.eyeroll,s=sum(a),r=I.respect.length;
-      T.eyeroll={score:clamp(decay(s,4)+Math.min(1.5,0.3*r)),num:a.length,den:p.n,line:(a.length?`${a.length} rude moment${a.length>1?'s':''}`:'No rude moments')+(r?` · ${r} respectful`:''),
+      T.eyeroll={score:clamp(decay(s,4)+Math.min(1.5,0.3*r)),num:a.length,den:p.n,line:(a.length?`${a.length} rude moment${a.length>1?'s':''}`:'No rude moments')+(r?`, ${r} respectful`:''),
         why:a.length?`${p.name} had ${a.length} rude moment${a.length>1?'s':''}: ${[...new Set(a.map(x=>x.tag.toLowerCase()))].join(', ')}.${r?` On the plus side, said things like "I understand" or "take your time" ${times(r)}.`:''}`:`No insults, swearing or angry caps from ${p.name}.${r?` Said things like "I understand" or "take your time" ${times(r)}.`:''}`,
         ev:[...incEv(a),...I.respect.slice(0,2).map(x=>({ctx:lastFrom(x.at,oi,4)?.i??null,msg:[x.at],good:true,tag:'Respectful',hl:x.hl}))]};}
     {const a=I.guilt,s=sum(a);
@@ -497,7 +497,7 @@ function analyse(msgs){
       const myT=turns.filter(t=>t.who===pi),q=Math.floor(myT.length/4);let drop=null;
       if(q>=4){const wr=ts=>ts.filter(t=>find(X.warm,t.n)).length/ts.length;const w1=wr(myT.slice(0,q)),w4=wr(myT.slice(-q));if(w1>=0.3&&w4<=w1/3)drop=[w1,w4]}
       const s=sum(a)+(drop?2:0),e=a.filter(x=>x.early).length;
-      T.bomb={score:clamp(decay(s,4)),num:e,den:a.length,line:a.length||drop?`${e} huge line${e===1?'':'s'} early${drop?' · warmth dropped off':''}`:'Nothing found',
+      T.bomb={score:clamp(decay(s,4)),num:e,den:a.length,line:a.length||drop?`${e} huge line${e===1?'':'s'} early${drop?', warmth dropped off':''}`:'Nothing found',
         why:a.length||drop?`${e?`${p.name} used ${e} very big line${e>1?'s':''} ("soulmate", "can't live without you") in the first days of the chat. `:''}${a.length-e?`${a.length-e} big line${a.length-e>1?'s':''} came later, which is normal in a settled relationship. `:''}${drop?`Warmth started high (${Math.round(drop[0]*100)}% of turns in the first quarter) and fell to ${Math.round(drop[1]*100)}% by the last quarter.`:''}`:`No over-the-top lines early on, and warmth stayed steady.`,
         ev:incEv(a.map(x=>({...x})),false).map((x,i)=>({...x,good:!a[i].early}))};}
     delete T._mine;
@@ -524,7 +524,7 @@ function analyse(msgs){
 function isNight(a,b){if(!a||!b)return false;const h=a.getHours();if(!(h>=22||h<8))return false;
   const lim=new Date(a);if(h>=22)lim.setDate(lim.getDate()+1);lim.setHours(11,30,0,0);return b<=lim}
 function fmtMin(m){if(m===null||m===undefined)return '-';if(m<1)return 'under a minute';if(m<60)return Math.round(m)+' min';if(m<48*60){const h=m/60;return (h<10?h.toFixed(1).replace(/\.0$/,''):Math.round(h))+' h'}return Math.round(m/1440)+' days'}
-const band=s=>s===null?'Not enough chat':s>=80?'Green flag energy':s>=65?'Mostly green, a few things to watch':s>=50?'Mixed signals':s>=35?'Red flags showing':'Red flag parade';
+const band=s=>s===null?'Not Enough Chat':s>=80?'Green Flag Energy':s>=65?'Mostly Green, A Few Things To Watch':s>=50?'Mixed Signals':s>=35?'Red Flags Showing':'Red Flag Parade';
 
 const api={parse,analyse,norm,TRAITS,WLAB,band,fmtMin,X};
 if(typeof module!=='undefined')module.exports=api;else root.RFE=api;

@@ -70,10 +70,10 @@ h1{font-size:clamp(40px,6.4vw,70px);font-weight:700;letter-spacing:-.035em;line-
 h1 span{background:linear-gradient(90deg,var(--red),var(--red2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .lede{font-size:17px;color:#e7defa;margin:18px 0 10px;max-width:54ch}
 .proof{display:grid;gap:10px;margin:26px 0 0;max-width:520px}
-.proof div{display:flex;gap:12px;align-items:center;padding:11px 14px;border-radius:14px;background:rgba(26,8,56,.88);border:1px solid var(--line);font-size:14px}
-.proof b{font-weight:500}
-.proof small{display:block;color:var(--muted);font-size:12.5px}
-.proof .ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none;font-size:15px}
+.proof div{display:flex;gap:14px;align-items:flex-start;padding:11px 14px;border-radius:14px;background:rgba(26,8,56,.88);border:1px solid var(--line);font-size:14px}
+.proof b{font-weight:500;display:block;font-size:15px}
+.proof small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.proof .ic{width:36px;height:36px;margin-top:1px;border-radius:9px;display:grid;place-items:center;flex:none;font-size:15px}
 .ic.r{background:rgba(255,77,109,.18)}.ic.g{background:rgba(61,220,151,.16)}
 
 /* ---------- input box ---------- */
@@ -143,6 +143,7 @@ textarea{min-height:170px;resize:vertical;font:13.5px/1.5 var(--mono)}
 .pp .cap{font-size:12.5px;color:var(--red2);margin:6px 0 0}
 .flags{grid-column:1/-1;display:grid;gap:8px}
 .flags div{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--muted)}
+.flags h4{margin:0 0 6px;font:500 11.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .chip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:99px;font-size:13px;color:#fff;text-decoration:none;border:1px solid var(--line);background:var(--card2)}
 .chip.r{border-color:rgba(255,77,109,.5);background:rgba(255,77,109,.12)}
 .chip.g{border-color:rgba(61,220,151,.45);background:rgba(61,220,151,.1)}
@@ -221,8 +222,8 @@ footer{padding:34px 0 46px;border-top:1px solid var(--line);color:var(--muted);f
 
 <header class="top"><div class="wrap">
   <a class="logo" href="#top"><i>🚩</i>Red Flag Detector</a>
-  <nav aria-label="Page"><a href="#how">How it works</a><a href="#checks">What I check</a><a href="#help">Get your chat</a></nav>
-  <a class="back" href="../#projects">← All my projects</a>
+  <nav aria-label="Page"><a href="#how">How It Works</a><a href="#checks">What I Check</a><a href="#help">Get Your Chat</a></nav>
+  <a class="back" href="../#projects">← All My Projects</a>
 </div></header>
 
 <main id="top">
@@ -233,73 +234,73 @@ footer{padding:34px 0 46px;border-top:1px solid var(--line);color:var(--muted);f
     <p class="lede">Drop in a chat and I'll read it like your most honest friend would. When one of you was leaving late, sick, low or winning, did the other one show up? 18 traits, a score for each person, and the exact messages behind it</p>
     <p class="note">Free and private. Your chat is read on this phone or laptop and never leaves it</p>
     <div class="proof" aria-label="Examples of what you'll see">
-      <div><span class="ic g">🏠</span><span><b>Reached Home? · checked in 2 of 9 times</b><small>Counts every "nikal rahi hu", "flight hai kal" and "fever hai", then checks for "reached?"</small></span></div>
-      <div><span class="ic r">🔥</span><span><b>Gaslight Meter · "you're overreacting"</b><small>Weighs more when it lands right after "I felt hurt"</small></span></div>
-      <div><span class="ic r">🔗</span><span><b>Leash Check · "who were you with" at 11:59 pm</b><small>But "where are you?" while you travel counts as care</small></span></div>
+      <div><span class="ic g">🏠</span><span><b>Reached Home?</b><small>Checked in 2 of 9 times (after every "nikal rahi hu", "flight hai kal" or "fever hai")</small></span></div>
+      <div><span class="ic r">🔥</span><span><b>Gaslight Meter</b><small>"You're overreacting" (counts extra right after "I felt hurt")</small></span></div>
+      <div><span class="ic r">🔗</span><span><b>Leash Check</b><small>"Who were you with" at 11:59 pm (but "where are you?" while travelling counts as care)</small></span></div>
     </div>
   </div>
   <div class="box card" id="input">
-    <div class="ready" id="ready" hidden><span id="readyTxt"></span><a class="btn main" href="#result">See my result ↓</a></div>
+    <div class="ready" id="ready" hidden><span id="readyTxt"></span><a class="btn main" href="#result">See My Result ↓</a></div>
     <div class="tabs" role="tablist" aria-label="How to add your chat">
-      <button role="tab" id="t-file" aria-selected="true" aria-controls="p-file">Chat file</button>
+      <button role="tab" id="t-file" aria-selected="true" aria-controls="p-file">Chat File</button>
       <button role="tab" id="t-shot" aria-selected="false" aria-controls="p-shot">Screenshots</button>
-      <button role="tab" id="t-text" aria-selected="false" aria-controls="p-text">Paste text</button>
+      <button role="tab" id="t-text" aria-selected="false" aria-controls="p-text">Paste Text</button>
     </div>
     <div class="pane" id="p-file" role="tabpanel" aria-labelledby="t-file">
-      <label class="drop" id="dropFile" for="file"><strong>Drop your chat .txt file</strong><span>or tap to choose it</span><input type="file" id="file" accept=".txt,text/plain"></label>
+      <label class="drop" id="dropFile" for="file"><strong>Drop Your Chat .txt File</strong><span>or tap to choose it</span><input type="file" id="file" accept=".txt,text/plain"></label>
       <p class="note">Best for WhatsApp: it has every message and the times, so reply speed counts too. <a href="#help">How to export it</a></p>
     </div>
     <div class="pane" id="p-shot" role="tabpanel" aria-labelledby="t-shot" hidden>
-      <label class="drop" id="dropShot" for="shots"><strong>Add chat screenshots</strong><span>pick them in order, oldest first</span><input type="file" id="shots" accept="image/*" multiple></label>
+      <label class="drop" id="dropShot" for="shots"><strong>Add Chat Screenshots</strong><span>pick them in order, oldest first</span><input type="file" id="shots" accept="image/*" multiple></label>
       <div class="thumbs" id="thumbs"></div>
-      <div class="who"><div><label for="nameL">Person on the left</label><input type="text" id="nameL" value="Them" autocomplete="off"></div><div><label for="nameR">Person on the right</label><input type="text" id="nameR" value="Me" autocomplete="off"></div></div>
-      <div class="row"><button class="btn main" id="readShots" disabled>Read screenshots</button><button class="btn link" id="sampleShots">Try 3 sample screenshots</button></div>
+      <div class="who"><div><label for="nameL">Person On The Left</label><input type="text" id="nameL" value="Them" autocomplete="off"></div><div><label for="nameR">Person On The Right</label><input type="text" id="nameR" value="Me" autocomplete="off"></div></div>
+      <div class="row"><button class="btn main" id="readShots" disabled>Read Screenshots</button><button class="btn link" id="sampleShots">Try 3 Sample Screenshots</button></div>
       <div class="prog" id="prog" hidden><i></i></div>
       <p class="note">Works with Bumble, Hinge, Instagram, WhatsApp, iMessage and most chat apps. You can check and fix the text before it's scored</p>
     </div>
     <div class="pane" id="p-text" role="tabpanel" aria-labelledby="t-text" hidden>
       <label for="paste" class="note">One message per line, as <em>Name: message</em>, or a pasted WhatsApp export</label>
       <textarea id="paste" placeholder="Aisha: heading home now, it's late&#10;Kabir: okay! text me when you reach"></textarea>
-      <div class="row"><button class="btn main" id="go">Analyse this chat</button></div>
+      <div class="row"><button class="btn main" id="go">Analyse This Chat</button></div>
     </div>
     <div class="status" id="status" role="status"></div>
-    <div class="try"><span class="note">No chat handy? See a full result from a made-up couple</span><button class="btn" id="sample">Try the sample chat</button></div>
+    <div class="try"><span class="note">No chat handy? See a full result from a made-up couple</span><button class="btn" id="sample">Try The Sample Chat</button></div>
   </div>
 </div></section>
 
 <section id="result" class="band" hidden aria-labelledby="rhead"><div class="wrap">
   <div class="rtop">
     <div><p class="kick">Your result</p><h2 id="rhead"></h2><p class="sub" id="rmeta"></p></div>
-    <div class="row" style="margin:0"><button class="btn" id="copy">Copy summary</button><a class="btn main" href="#input" id="again">Analyse another chat</a></div>
+    <div class="row" style="margin:0"><button class="btn" id="copy">Copy Summary</button><a class="btn main" href="#input" id="again">Analyse Another Chat</a></div>
   </div>
   <p class="note" id="copied" role="status"></p>
   <div class="people" id="people"></div>
   <div id="serious"></div>
   <nav class="jump" id="jump" aria-label="Jump to a trait"></nav>
   <div id="traits"></div>
-  <h2 style="margin-top:56px;font-size:28px" id="phead">Texting habits</h2>
+  <h2 style="margin-top:56px;font-size:28px" id="phead">Texting Habits</h2>
   <div class="card scroll" style="margin-top:16px;padding:6px 10px"><table id="stats"></table></div>
-  <div class="card" style="margin-top:16px;padding:20px" id="hourBox"><h3 style="font-size:17px">When each person texts</h3><div class="key" id="hkey"></div><div class="hours" id="hours"></div><div class="hlab" id="hlab"></div></div>
+  <div class="card" style="margin-top:16px;padding:20px" id="hourBox"><h3 style="font-size:17px">When Each Person Texts</h3><div class="key" id="hkey"></div><div class="hours" id="hours"></div><div class="hlab" id="hlab"></div></div>
 </div></section>
 
 <section class="band" id="how"><div class="wrap">
   <p class="kick">How it works</p>
-  <h2>I read moments, not just words</h2>
+  <h2>I Read Moments, Not Just Words</h2>
   <p class="sub">A keyword counter sees "where are you" and panics. I check what was happening around it. Was the other person travelling, or was it midnight after "who were you with"?</p>
   <div class="steps">
-    <div class="card"><span class="n">01</span><h3>Find the moments</h3><p class="note">Every time someone says they're leaving, ill, low, hungry, excited, hurt, or asks a question or makes a plan, that's a moment that deserves a reply</p></div>
-    <div class="card"><span class="n">02</span><h3>Check the reply</h3><p class="note">I read the other person's next few messages. Did they ask "reached?", cheer, comfort, own the mistake, or move on with "ok"?</p></div>
-    <div class="card"><span class="n">03</span><h3>Score with proof</h3><p class="note">Each trait gets a score out of 10 per person, the count behind it ("2 of 9 times") and the real messages, so you can judge for yourself</p></div>
+    <div class="card"><span class="n">01</span><h3>Find The Moments</h3><p class="note">Every time someone says they're leaving, ill, low, hungry, excited, hurt, or asks a question or makes a plan, that's a moment that deserves a reply</p></div>
+    <div class="card"><span class="n">02</span><h3>Check The Reply</h3><p class="note">I read the other person's next few messages. Did they ask "reached?", cheer, comfort, own the mistake, or move on with "ok"?</p></div>
+    <div class="card"><span class="n">03</span><h3>Score With Proof</h3><p class="note">Each trait gets a score out of 10 per person, the count behind it ("2 of 9 times") and the real messages, so you can judge for yourself</p></div>
   </div>
 </div></section>
 
 <section class="band" id="checks"><div class="wrap">
   <p class="kick">What I check</p>
-  <h2>18 traits, weighted by how much they matter</h2>
+  <h2>18 Traits, Weighted By How Much They Matter</h2>
   <p class="sub">Safety and control weigh the most. Texting style weighs the least. The weights lean on John Gottman's research on couples and on the warning signs of coercive control</p>
   <div id="traitList"></div>
   <div class="card logic">
-    <h3>How the overall score works</h3>
+    <h3>How The Overall Score Works</h3>
     <ul>
       <li>Moment traits score the share of moments where the person showed up. "Checked in 2 of 9 times" scores about 3 out of 10</li>
       <li>Warning-sign traits start at 10 and drop with every incident. Worse lines drop it more, and a line said right after the other shares a hurt counts extra</li>
@@ -313,19 +314,19 @@ footer{padding:34px 0 46px;border-top:1px solid var(--line);color:var(--muted);f
 
 <section class="band" id="help"><div class="wrap">
   <p class="kick">Get your chat</p>
-  <h2>A chat file is the most accurate</h2>
+  <h2>A Chat File Is The Most Accurate</h2>
   <p class="sub">Screenshots work for apps that can't export</p>
   <div class="two">
-    <div class="card"><h3>WhatsApp on iPhone</h3><ol><li>Open the chat and tap the person's name</li><li>Scroll down and tap <strong>Export Chat</strong></li><li>Pick <strong>Without Media</strong> and save it to Files</li><li>If you get a .zip, open it and use <em>_chat.txt</em></li></ol>
-      <h3 style="margin-top:18px">WhatsApp on Android</h3><ol><li>Open the chat and tap the three dots</li><li>Tap <strong>More</strong>, then <strong>Export chat</strong></li><li>Pick <strong>Without media</strong> and save the .txt</li></ol></div>
-    <div class="card"><h3>Bumble, Hinge, Shaadi.com, Instagram and others</h3><ol><li>Open the chat and scroll to where you want to start</li><li>Take a screenshot, scroll down, take the next. Overlaps are fine</li><li>Add them in order under <strong>Screenshots</strong> and type who is on the left and right</li><li>Check the text it reads, fix any mistakes, then tap <strong>Analyse</strong></li></ol>
+    <div class="card"><h3>WhatsApp On iPhone</h3><ol><li>Open the chat and tap the person's name</li><li>Scroll down and tap <strong>Export Chat</strong></li><li>Pick <strong>Without Media</strong> and save it to Files</li><li>If you get a .zip, open it and use <em>_chat.txt</em></li></ol>
+      <h3 style="margin-top:18px">WhatsApp On Android</h3><ol><li>Open the chat and tap the three dots</li><li>Tap <strong>More</strong>, then <strong>Export chat</strong></li><li>Pick <strong>Without media</strong> and save the .txt</li></ol></div>
+    <div class="card"><h3>Bumble, Hinge, Shaadi.com, Instagram And Others</h3><ol><li>Open the chat and scroll to where you want to start</li><li>Take a screenshot, scroll down, take the next. Overlaps are fine</li><li>Add them in order under <strong>Screenshots</strong> and type who is on the left and right</li><li>Check the text it reads, fix any mistakes, then tap <strong>Analyse</strong></li></ol>
       <p class="note" style="margin-top:14px">Why no "log in with WhatsApp"? These apps don't let outside sites read your messages, and a site that asks for your login could read everything. So I never ask</p></div>
   </div>
   <p class="note" style="margin-top:22px">I spot patterns in words, moments and timing. I can't hear tone, jokes or what happens off the phone, so read the proof before deciding anything. If you feel unsafe, call 112 in India, 911 in the US or 999 in the UK, or a domestic-abuse helpline (181 for women in India)</p>
 </div></section>
 </main>
 
-<footer><div class="wrap"><a href="../#projects">More apps by Atif</a> · Red Flag Detector reads English and Hinglish chats. A guide, not a judge</div></footer>
+<footer><div class="wrap"><a href="../#projects">More apps by Atif</a>. Red Flag Detector reads English and Hinglish chats. A guide, not a judge</div></footer>
 
 <script src="engine.js"></script>
 <script src="sample.js"></script>
@@ -340,10 +341,10 @@ const MONS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','D
 const fmtDate=d=>`${d.getDate()} ${MONS[d.getMonth()]} ${d.getFullYear()}`;
 const fmtWhen=d=>{let h=d.getHours(),ap=h<12?'am':'pm';h=h%12||12;return `${d.getDate()} ${MONS[d.getMonth()]}, ${h}:${String(d.getMinutes()).padStart(2,'0')} ${ap}`};
 const colOf=s=>s===null?'rgba(255,255,255,.3)':s>=8?'var(--green)':s>=5?'var(--amber)':'var(--red)';
-const lvlOf=s=>s===null?'Not enough to judge':s>=8?'Green flag':s>=5?'Watch it':'Red flag';
+const lvlOf=s=>s===null?'Not Enough To Judge':s>=8?'Green Flag':s>=5?'Watch It':'Red Flag';
 const dots=w=>`<span class="dots" aria-hidden="true">${[1,2,3,4,5].map(i=>`<i class="${i<=w?'on':''}"></i>`).join('')}</span>`;
-const wtag=t=>`<span class="wt">${dots(t.w)} Weight ${t.w}/5 · ${WLAB[t.w]}</span>`;
-const GROUPS=[[5,'Deal-breakers','The things that matter most. A low score here outweighs everything else'],[4,'The big stuff','How you treat each other when it counts'],[3,'Day to day','The small habits that add up'],[2,'Extras','Texting style. Nice to have, never the whole story']];
+const wtag=t=>`<span class="wt">${dots(t.w)} Weight ${t.w}/5 (${WLAB[t.w]})</span>`;
+const GROUPS=[[5,'Deal-breakers','The things that matter most. A low score here outweighs everything else'],[4,'The Big Stuff','How you treat each other when it counts'],[3,'Day To Day','The small habits that add up'],[2,'Extras','Texting style. Nice to have, never the whole story']];
 
 /* trait list on the home page */
 $('#traitList').innerHTML=GROUPS.map(([w,h,d])=>`<p class="grp">${h}</p><p class="note">${d}</p><div class="tl">${TRAITS.filter(t=>t.w===w).map(t=>`<div class="card"><h3>${t.name}</h3><p class="pl">${t.plain}</p>${wtag(t)}<p class="how">${t.how}</p></div>`).join('')}</div>`).join('');
@@ -354,7 +355,7 @@ function hl(text,ph){
   if(!ph)return t;const p=esc(ph.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}?!]+$/gu,''));if(p.length<2)return t;
   const i=t.toLowerCase().indexOf(p.toLowerCase());return i<0?t:t.slice(0,i)+'<mark>'+t.slice(i,i+p.length)+'</mark>'+t.slice(i+p.length);
 }
-function bub(i,cls,ph){const m=R.M[i];return `<div class="bub ${cls}"><small>${esc(m.from)}${m.t?' · '+fmtWhen(m.t):''}</small>${hl(m.text,ph)}</div>`}
+function bub(i,cls,ph){const m=R.M[i];return `<div class="bub ${cls}"><small>${esc(m.from)}${m.t?', '+fmtWhen(m.t):''}</small>${hl(m.text,ph)}</div>`}
 function thread(e){
   const c=e.good?'var(--green)':'var(--red)';
   const first=e.ctx!=null?e.ctx:e.msg[0];
@@ -386,26 +387,26 @@ function ring(s){const c=s===null?'rgba(255,255,255,.3)':s>=80?'var(--green)':s>
 const tname=id=>TRAITS.find(t=>t.id===id).name;
 function render(){
   const ps=R.P;
-  $('#rhead').textContent=ps.length>1?`${ps[0].name} and ${ps[1].name}`:ps[0].name;
+  $('#rhead').textContent=ps.length>1?`${ps[0].name} And ${ps[1].name}`:ps[0].name;
   const bits=[];if(isSample)bits.push('Sample chat, made up for the demo');
   bits.push(`${R.total} messages${R.timed&&R.first?`, ${fmtDate(R.first)} to ${fmtDate(R.last)}`:''}`);
   if(R.group)bits.push(`Group chat: I scored the two most active people`);
   if(!R.timed)bits.push('No message times, so reply speed is skipped');
   if(R.total<30)bits.push('Short chat, so treat the scores as rough');
-  $('#rmeta').textContent=bits.join(' · ');
+  $('#rmeta').textContent=bits.join('. ');
   $('#people').innerHTML=ps.map(p=>`<div class="card pp">${ring(p.overall)}<div><h3>${esc(p.name)}</h3><p class="bandt">${band(p.overall)}</p><p class="note" style="margin:4px 0 0">Judged on ${p.judged} of 18 traits</p>${p.cap?`<p class="cap">${esc(p.cap)}</p>`:''}</div>
-    <div class="flags"><div>Green flags ${p.greens.length?p.greens.map(id=>`<a class="chip g" href="#t-${id}">${tname(id)} ${p.T[id].score}/10</a>`).join(''):'<span>none stood out</span>'}</div>
-    <div>Red flags ${p.reds.length?p.reds.map(id=>`<a class="chip r" href="#t-${id}">${tname(id)} ${p.T[id].score}/10</a>`).join(''):'<span>none stood out</span>'}</div></div></div>`).join('');
+    <div class="flags"><section><h4>Green Flags</h4><div>${p.greens.length?p.greens.map(id=>`<a class="chip g" href="#t-${id}">${tname(id)} ${p.T[id].score}/10</a>`).join(''):'<span>None stood out</span>'}</div></section>
+    <section><h4>Red Flags</h4><div>${p.reds.length?p.reds.map(id=>`<a class="chip r" href="#t-${id}">${tname(id)} ${p.T[id].score}/10</a>`).join(''):'<span>None stood out</span>'}</div></section></div></div>`).join('');
   if(R.serious.length){const self=R.serious.some(x=>x.self);
-    $('#serious').innerHTML=`<div class="card serious" role="alert"><h3>🚨 Please read this first</h3><p>I found ${R.serious.length} serious line${R.serious.length>1?'s':''} in this chat:</p><ul>${R.serious.map(x=>`<li><b>${esc(x.who)}</b>: ${esc(x.tag)}, "${esc(R.M[x.at].text.slice(0,90))}"</li>`).join('')}</ul>
+    $('#serious').innerHTML=`<div class="card serious" role="alert"><h3>🚨 Please Read This First</h3><p>I found ${R.serious.length} serious line${R.serious.length>1?'s':''} in this chat:</p><ul>${R.serious.map(x=>`<li><b>${esc(x.who)}</b>: ${esc(x.tag)}, "${esc(R.M[x.at].text.slice(0,90))}"</li>`).join('')}</ul>
       <p>Threats, blackmail and sexual pressure are never okay, even as a joke. If you feel unsafe, call 112 in India (or 181, the women's helpline), 911 in the US or 999 in the UK.${self?' If someone talks about hurting themselves, reach out to Tele-MANAS on 14416 in India, 988 in the US or Samaritans on 116 123 in the UK.':''}</p></div>`;
   }else $('#serious').innerHTML='';
   $('#jump').innerHTML=TRAITS.map(t=>`<a class="chip" href="#t-${t.id}">${ps.map(p=>`<i style="background:${colOf(p.T[t.id].score)}"></i>`).join('')}${t.name}</a>`).join('');
   $('#traits').innerHTML=GROUPS.map(([w,h,d])=>`<p class="grp">${h}</p><p class="note">${d}</p>`+TRAITS.filter(t=>t.w===w).map(t=>`<article class="card tc" id="t-${t.id}"><header><div><h3>${t.name}</h3><p class="pl">${t.plain}</p></div>${wtag(t)}</header>
-    <p class="hw"><b>How I judge it:</b> ${t.how}</p><div class="cols">${ps.map(p=>col(p,t)).join('')}</div></article>`).join('')).join('');
+    <p class="hw"><b>How I Judge It:</b> ${t.how}</p><div class="cols">${ps.map(p=>col(p,t)).join('')}</div></article>`).join('')).join('');
   // habits
   const total=ps.reduce((s,p)=>s+p.n,0),starts=ps.reduce((s,p)=>s+p.starts,0)||1;
-  $('#phead').textContent=ps.length>1?`How ${ps[0].name} and ${ps[1].name} text`:'Texting habits';
+  $('#phead').textContent=ps.length>1?`How ${ps[0].name} And ${ps[1].name} Text`:'Texting Habits';
   const row=(l,f)=>`<tr><td>${l}</td>${ps.map(p=>`<td>${f(p)}</td>`).join('')}</tr>`;
   $('#stats').innerHTML=`<thead><tr><th>Measure</th>${ps.map(p=>`<th>${esc(p.name)}</th>`).join('')}</tr></thead><tbody>${row('Share of messages',p=>Math.round(100*p.n/total)+'%')}${row('Words per message',p=>(p.words/p.n).toFixed(1))}${row('Questions asked',p=>p.q)}
     ${R.timed?row('Typical reply time',p=>fmtMin(p.lat.length?[...p.lat].sort((a,b)=>a-b)[p.lat.length>>1]:null))+row('Starts the chat',p=>Math.round(100*p.starts/starts)+'%')+row('Messages midnight to 5 am',p=>p.late):''}</tbody>`;
@@ -448,7 +449,7 @@ function setShots(fs){
   shots=fs.filter(f=>/^image\//.test(f.type));
   $('#thumbs').innerHTML='';for(const f of shots){const im=new Image();im.alt='';im.src=URL.createObjectURL(f);$('#thumbs').append(im)}
   $('#readShots').disabled=!shots.length;
-  status(shots.length?`${shots.length} screenshot${shots.length>1?'s':''} added. Check the names, then tap Read screenshots.`:'Those files are not images.',!shots.length);
+  status(shots.length?`${shots.length} screenshot${shots.length>1?'s':''} added. Check the names, then tap Read Screenshots`:'Those files are not images.',!shots.length);
 }
 $('#shots').addEventListener('change',e=>setShots([...e.target.files]));
 dropper($('#dropShot'),setShots);
@@ -518,7 +519,7 @@ async function readShots(files,L,R2){
     const chat=toChat(items,L,R2),n=chat?chat.split('\n').length:0;
     if(n<2){status('Could not find chat bubbles in those screenshots. Try clearer screenshots, or paste the text instead.',true);return null}
     $('#paste').value=chat;tab('text');
-    status(`Read ${n} messages. Check the text below and fix any mistakes, then tap Analyse this chat.`);
+    status(`Read ${n} messages. Check the text below and fix any mistakes, then tap Analyse This Chat`);
     $('#paste').focus();
     return chat;
   }catch(err){status('The screenshot reader could not start here. Try the chat file or paste the text instead.',true);console.error(err);return null}
