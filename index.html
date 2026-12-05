@@ -375,6 +375,11 @@ footer{padding-top:calc(var(--gap)/2)!important}
 .cl>small,.cl>b,.cl>span{grid-column:1}
 .cl .lg{grid-column:2;grid-row:1/4;align-self:center;width:52px;height:52px;filter:drop-shadow(0 4px 12px rgba(0,0,0,.35))}
 .cl .lg svg{width:100%;height:100%;display:block}
+.tile .th{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tile .st{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;border-radius:99px;border:1px solid rgba(167,123,255,.4);color:var(--acc);white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.tile .st.live{border-color:rgba(61,220,151,.45);background:rgba(61,220,151,.12);color:#6fe3ae}
+.tile .st.live i{width:7px;height:7px;border-radius:50%;background:#3ddc97;box-shadow:0 0 8px #3ddc97}
+.tile.soon{opacity:.75}
 </style>
 </head>
 <body>
@@ -622,9 +627,9 @@ const P=[
 ['Tara - Astro Guide','Astrology','tara/','Your Vedic birth chart from real planet maths, and answers across 10+ topics on your next 2 years'],
 ['Compoundly','Money','compoundly/','Screen mutual funds and see how your SIP could grow over time'],
 ['Red Flag Detector','Love','red-flag-detector/','Spot red flags in chats from WhatsApp, Shaadi.com, Bumble and more'],
-['Bima Decoder','Money','health-policy-ka-sach/','Pick your health policy by name or upload it, and see the catches in simple words'],
-['Plan My Date','Love','date-night-planner/','Give a budget and a mood, and get a date plan with a backup ready'],
-['Nikal Chalo','Travel','weekend-trip-finder/','Short trips from your city with a day by day plan and a rough cost'],
+['Bima Decoder','Money','','Pick your health policy by name or upload it, and see the catches in simple words'],
+['Plan My Date','Love','','Give a budget and a mood, and get a date plan with a backup ready'],
+['Nikal Chalo','Travel','','Short trips from your city with a day by day plan and a rough cost'],
 ['Folio Forge','Career','resume-to-website/','Turn your resume into a live personal website on GitHub, automatically'],
 ['Open Role','Career','','Find job openings that match your skills'],
 ['Food By Mood','Food','food-by-mood/','Tell your AI bot your mood and it picks a dish and a restaurant you will love']
@@ -633,7 +638,7 @@ const CATS=['All','Money','Love','Career','Travel','Astrology','Food'];let cat='
 $('#filters').innerHTML=CATS.map(c=>`<button data-c="${c}" aria-pressed="${c===cat}">${c}</button>`).join('');
 const slug=p=>p[2].replace('/','');
 function rows(){
-  $('#rows').innerHTML=P.filter(p=>cat==='All'||p[1]===cat).map((p,i)=>(p[2]?`<a class="tile" href="${p[2]}"`:`<div class="tile soon"`)+` style="--d:${Math.min(i,12)*35}ms"><span class="c">${p[1]}</span><h3>${esc(p[0])}</h3><p>${esc(p[3])}</p><span class="go">${p[2]?'Open app ↗':'Coming soon'}</span>`+(p[2]?'</a>':'</div>')).join('');
+  $('#rows').innerHTML=P.filter(p=>cat==='All'||p[1]===cat).map((p,i)=>(p[2]?`<a class="tile" href="${p[2]}"`:`<div class="tile soon"`)+` style="--d:${Math.min(i,12)*35}ms"><div class="th"><span class="c">${p[1]}</span>${p[2]?'<span class="st live"><i></i>Live Now</span>':'<span class="st">Coming Soon</span>'}</div><h3>${esc(p[0])}</h3><p>${esc(p[3])}</p>${p[2]?'<span class="go">Open App ↗</span>':''}`+(p[2]?'</a>':'</div>')).join('');
 }
 rows();
 $('#filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;$$('#filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));rows()});
