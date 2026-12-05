@@ -191,6 +191,17 @@ th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}th{c
 .hlab{display:flex;gap:3px;font-size:10px;color:var(--muted);margin-top:4px}.hlab span{flex:1;text-align:center;overflow:hidden}
 .hlab span:nth-child(odd){visibility:hidden}
 .key{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:6px}.key i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.persona{margin-top:18px;padding:22px}
+.persona .cols{margin-top:14px}
+.pt{margin-top:12px;padding:14px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+.pt h4{margin:0;font-size:20px;display:flex;align-items:center;gap:8px}
+.pt h4 i{width:10px;height:10px;border-radius:50%;flex:none}
+.pt .d{color:#e7defa;font-size:14px;margin:4px 0 0}
+.pt .w{color:var(--muted);font-size:13.5px;margin:8px 0 0}
+.plabel{font-size:22px;font-weight:700;margin:4px 0 0}
+.ty{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:14px}
+.ty .card{padding:16px 18px}.ty h3{font-size:17px;display:flex;align-items:center;gap:8px}.ty h3 i{width:9px;height:9px;border-radius:50%}
+.ty p{color:var(--muted);font-size:13.5px;margin:6px 0 0}
 footer{padding:34px 0 46px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
 :focus-visible{outline:2px solid var(--red2);outline-offset:2px}
 </style>
@@ -222,7 +233,7 @@ footer{padding:34px 0 46px;border-top:1px solid var(--line);color:var(--muted);f
 
 <header class="top"><div class="wrap">
   <a class="logo" href="#top"><i>🚩</i>Red Flag Detector</a>
-  <nav aria-label="Page"><a href="#how">How It Works</a><a href="#checks">What I Check</a><a href="#help">Get Your Chat</a></nav>
+  <nav aria-label="Page"><a href="#how">How It Works</a><a href="#checks">What I Check</a><a href="#types">Personality Types</a><a href="#help">Get Your Chat</a></nav>
   <a class="back" href="../#projects">← All My Projects</a>
 </div></header>
 
@@ -276,6 +287,7 @@ footer{padding:34px 0 46px;border-top:1px solid var(--line);color:var(--muted);f
   <p class="note" id="copied" role="status"></p>
   <div class="people" id="people"></div>
   <div id="serious"></div>
+  <div id="persona"></div>
   <nav class="jump" id="jump" aria-label="Jump to a trait"></nav>
   <div id="traits"></div>
   <h2 style="margin-top:56px;font-size:28px" id="phead">Texting Habits</h2>
@@ -310,6 +322,13 @@ footer{padding:34px 0 46px;border-top:1px solid var(--line);color:var(--muted);f
       <li>Slow replies alone don't count against anyone. Going quiet after a question does, and sleep hours are ignored</li>
     </ul>
   </div>
+</div></section>
+
+<section class="band" id="types"><div class="wrap">
+  <p class="kick">Personality types</p>
+  <h2>20 Texting Personalities I Spot</h2>
+  <p class="sub">From the patterns in the chat, I give each person their closest type, or two at most. Two types are only shown together if they can both be true at once. These are everyday pop-psychology types read from texts, not a medical diagnosis</p>
+  <div id="typeList"></div>
 </div></section>
 
 <section class="band" id="help"><div class="wrap">
@@ -349,6 +368,8 @@ const GROUPS=[[5,'Deal-breakers','The things that matter most. A low score here 
 /* trait list on the home page */
 $('#traitList').innerHTML=GROUPS.map(([w,h,d])=>`<p class="grp">${h}</p><p class="note">${d}</p><div class="tl">${TRAITS.filter(t=>t.w===w).map(t=>`<div class="card"><h3>${t.name}</h3><p class="pl">${t.plain}</p>${wtag(t)}<p class="how">${t.how}</p></div>`).join('')}</div>`).join('');
 
+const KIND={r:['Red Flag Types','Patterns that hurt the other person','var(--red)'],a:['Tender Spots','Insecure patterns, often from past hurt. Worth talking about, not judging','var(--amber)'],g:['Green Flag Types','The ones you want to keep','var(--green)']};
+$('#typeList').innerHTML=Object.entries(KIND).map(([k,[h,d,c]])=>`<p class="grp">${h}</p><p class="note">${d}</p><div class="ty">${RFE.TYPES.filter(t=>t.kind===k).map(t=>`<div class="card"><h3><i style="background:${c}"></i>${t.name}</h3><p>${t.d}</p></div>`).join('')}</div>`).join('');
 let R=null,isSample=false;
 function hl(text,ph){
   const t=esc(text.length>220?text.slice(0,217)+'…':text);
@@ -357,10 +378,10 @@ function hl(text,ph){
 }
 function bub(i,cls,ph){const m=R.M[i];return `<div class="bub ${cls}"><small>${esc(m.from)}${m.t?', '+fmtWhen(m.t):''}</small>${hl(m.text,ph)}</div>`}
 function thread(e){
-  const c=e.good?'var(--green)':'var(--red)';
+  const c=e.c||(e.good?'var(--green)':'var(--red)');
   const first=e.ctx!=null?e.ctx:e.msg[0];
   const when=first!=null&&R.M[first]?.t?fmtWhen(R.M[first].t):'';
-  let h=`<div class="th" style="--c:${c}"><div class="tg">${e.good?'✓':'✕'} ${esc(e.tag)}<span>${when}</span></div>`;
+  let h=`<div class="th" style="--c:${c}"><div class="tg">${e.mark||(e.good?'✓':'✕')} ${esc(e.tag)}<span>${when}</span></div>`;
   if(e.ctx!=null)h+=bub(e.ctx,'in');
   if(e.msg.length)h+=e.msg.map(i=>bub(i,R.M[i].who===R.M[e.ctx??i].who&&e.ctx!=null?'in':'out',e.hl)).join('');
   else h+=`<div class="bub none">${esc(e.empty||'No reply')}</div>`;
@@ -401,6 +422,7 @@ function render(){
     $('#serious').innerHTML=`<div class="card serious" role="alert"><h3>🚨 Please Read This First</h3><p>I found ${R.serious.length} serious line${R.serious.length>1?'s':''} in this chat:</p><ul>${R.serious.map(x=>`<li><b>${esc(x.who)}</b>: ${esc(x.tag)}, "${esc(R.M[x.at].text.slice(0,90))}"</li>`).join('')}</ul>
       <p>Threats, blackmail and sexual pressure are never okay, even as a joke. If you feel unsafe, call 112 in India (or 181, the women's helpline), 911 in the US or 999 in the UK.${self?' If someone talks about hurting themselves, reach out to Tele-MANAS on 14416 in India, 988 in the US or Samaritans on 116 123 in the UK.':''}</p></div>`;
   }else $('#serious').innerHTML='';
+  $('#persona').innerHTML=ps.length>1?`<div class="card persona"><p class="kick">Texting personality</p><h2 style="font-size:clamp(24px,3.4vw,32px)">Who Shows Up How</h2><p class="note">My closest read of each person, from patterns across the whole chat. A pop-psychology read of texts, not a diagnosis</p><div class="cols">${ps.map(p=>`<div class="col"><div class="ch"><span class="nm">${esc(p.name)}</span></div>${p.types.length?p.types.map(t=>`<div class="pt"><h4><i style="background:${KIND[t.kind][2]}"></i>${t.name}</h4><p class="d">${esc(t.d)}</p><p class="w"><b style="color:#e7defa;font-weight:500">Why I think so:</b> ${esc(t.why)}</p>${t.ev.slice(0,1).map(e=>thread({ctx:e.ctx??(R.M[e.at-1]&&R.M[e.at-1].who!==R.M[e.at].who?e.at-1:null),msg:[e.at],good:t.kind==='g',tag:e.tag,hl:e.hl,c:t.kind==='a'?'var(--amber)':null,mark:t.kind==='a'?'•':null})).join('')}</div>`).join(''):`<p class="why">No clear pattern stands out yet. Longer chats with more ups and downs give a sharper read</p>`}</div>`).join('')}</div></div>`:'';
   $('#jump').innerHTML=TRAITS.map(t=>`<a class="chip" href="#t-${t.id}">${ps.map(p=>`<i style="background:${colOf(p.T[t.id].score)}"></i>`).join('')}${t.name}</a>`).join('');
   $('#traits').innerHTML=GROUPS.map(([w,h,d])=>`<p class="grp">${h}</p><p class="note">${d}</p>`+TRAITS.filter(t=>t.w===w).map(t=>`<article class="card tc" id="t-${t.id}"><header><div><h3>${t.name}</h3><p class="pl">${t.plain}</p></div>${wtag(t)}</header>
     <p class="hw"><b>How I Judge It:</b> ${t.how}</p><div class="cols">${ps.map(p=>col(p,t)).join('')}</div></article>`).join('')).join('');
@@ -417,7 +439,7 @@ function render(){
     $('#hkey').innerHTML=ps.map((p,i)=>`<span><i style="background:${COL[i]}"></i>${esc(p.name)}</span>`).join('')}
 }
 $('#copy').addEventListener('click',()=>{if(!R)return;
-  const txt=R.P.map(p=>`${p.name}: ${p.overall}/100, ${band(p.overall)}.\nGreen flags: ${p.greens.map(id=>`${tname(id)} ${p.T[id].score}/10`).join(', ')||'none stood out'}\nRed flags: ${p.reds.map(id=>`${tname(id)} ${p.T[id].score}/10`).join(', ')||'none stood out'}`).join('\n\n')+'\n\nFrom Red Flag Detector';
+  const txt=R.P.map(p=>`${p.name}: ${p.overall}/100, ${band(p.overall)}. Texting personality: ${p.typeLabel}.\nGreen flags: ${p.greens.map(id=>`${tname(id)} ${p.T[id].score}/10`).join(', ')||'none stood out'}\nRed flags: ${p.reds.map(id=>`${tname(id)} ${p.T[id].score}/10`).join(', ')||'none stood out'}`).join('\n\n')+'\n\nFrom Red Flag Detector';
   navigator.clipboard.writeText(txt).then(()=>$('#copied').textContent='Copied',()=>$('#copied').textContent='Copy was blocked here')});
 
 function load(text,sample){
