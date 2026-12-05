@@ -134,24 +134,24 @@ const X={
 
 /* ---------- traits ---------- */
 const TRAITS=[
- {id:'danger',name:'Danger Zone',plain:'Threats, abuse and pressure',w:5,how:"I flag threats, slurs, sexual pressure and self-harm talk. One serious hit caps the overall score"},
- {id:'leash',name:'Leash Check',plain:'Control, checking up and cutting off friends',w:5,how:"I count 'where are you', 'who were you with', location or photo demands, 'you were online' and 'don't talk to him'. Asking where someone is while they travel or are out late counts as care, not control"},
- {id:'gaslight',name:'Gaslight Meter',plain:'Twisting feelings or memory',w:4,how:"I count lines like 'you're overreacting' or 'that never happened', and they weigh more when they land right after the other person shares how they feel"},
- {id:'eyeroll',name:'Eye-Roll Index',plain:'Respect versus insults and shouting',w:4,how:"I count insults, swearing at the other person, eye-roll emojis and angry all-caps. Happy caps like 'I GOT IT' don't count"},
- {id:'reached',name:'Reached Home?',plain:'Checking in when the other leaves, travels, works late, skips food or falls ill',w:4,how:"I find every time someone says they're leaving, travelling, working late, ill or hungry, then check if the other asked 'reached?', 'eaten?' or 'are you okay?'"},
- {id:'shoulder',name:'Shoulder Check',plain:'Showing up when the other is low',w:4,how:"I find every time someone says they're sad, stressed, scared or had a bad day, then check if the other comforted them or asked what happened"},
- {id:'sorry',name:'Sorry Not Sorry',plain:'Owning mistakes',w:4,how:"Each time one person raises a hurt, I check if the other owned it ('my bad', 'you're right') or got defensive ('I said sorry na', 'not my fault'). Coming back later to own it still counts"},
- {id:'fight',name:'Fight Club Rules',plain:'How fights go and get fixed',w:4,how:"For every argument I check who tried to fix it, who said 'I felt' instead of blaming, and who shut down with 'k' or 'whatever'"},
- {id:'hype',name:'Hype Squad',plain:"Celebrating the other's wins",w:3,how:"Every time someone shares good news, I read the first reply. 'Omg congrats, tell me everything' wins. A flat 'nice' or silence doesn't"},
- {id:'read',name:'Left On Read',plain:'Answering questions',w:3,how:"I check every question. A proper answer counts. A one-word answer, a day-late answer or having to ask again doesn't"},
- {id:'curious',name:'Curiosity Spark',plain:"Asking about the other's life",w:3,how:"I count how often each person asks about the other's day, feelings and plans"},
- {id:'flake',name:'Flake-O-Meter',plain:'Keeping plans',w:3,how:"I find plans made in the chat and count who cancelled, ran late or didn't show"},
- {id:'guilt',name:'Guilt-Trip Gauge',plain:'Emotional blackmail',w:3,how:"I count lines like 'if you loved me', 'after everything I've done' and 'do whatever you want'"},
- {id:'bomb',name:'Love-Bomb Alarm',plain:'Too much, too soon',w:2,how:"I look for huge lines like 'soulmate' or 'can't live without you' early in the chat, and for warmth that starts sky-high and then drops"},
- {id:'warm',name:'Butterflies Meter',plain:"Warmth, thank-yous and 'we'",w:2,how:"I count turns with love, missing you, compliments, thank-yous and 'we' or 'us'"},
- {id:'dry',name:'Dry Texter Index',plain:'Effort in replies',w:2,how:"Every time someone sends a long message, I check if the reply has real effort or is just 'ok'"},
- {id:'chase',name:'Who Chases Who',plain:'Starting chats and making plans',w:2,how:"I count who starts the chat after a 6-hour break and who suggests plans"},
- {id:'hotcold',name:'Hot & Cold',plain:'Steady replies or vanishing acts',w:2,how:"I look at reply times for people who are instant one day and vanish the next. Slow but steady is fine, and sleep hours don't count"}
+ {id:'danger',name:'Danger Zone',plain:"Does someone threaten, abuse or pressure you?",w:5,how:"I flag threats, slurs, sexual pressure and self-harm talk. One serious hit caps the overall score"},
+ {id:'leash',name:'Leash Check',plain:"Is someone trying to control who you meet, where you go and what you do?",w:5,how:"I count 'where are you', 'who were you with', location or photo demands, 'you were online' and 'don't talk to him'. Asking where someone is while they travel or are out late counts as care, not control"},
+ {id:'gaslight',name:'Gaslight Meter',plain:"Does someone make you doubt your own feelings or memory?",w:4,how:"I count lines like 'you're overreacting' or 'that never happened', and they weigh more when they land right after the other person shares how they feel"},
+ {id:'eyeroll',name:'Eye-Roll Index',plain:"Does someone respect you, or insult and shout at you?",w:4,how:"I count insults, swearing at the other person, eye-roll emojis and angry all-caps. Happy caps like 'I GOT IT' don't count"},
+ {id:'reached',name:'Reached Home?',plain:"Does someone care enough to make sure you reached safe, ate and are okay?",w:4,how:"I find every time someone says they're leaving, travelling, working late, ill or hungry, then check if the other asked 'reached?', 'eaten?' or 'are you okay?'"},
+ {id:'shoulder',name:'Shoulder Check',plain:"Does someone show up for you when you're feeling low?",w:4,how:"I find every time someone says they're sad, stressed, scared or had a bad day, then check if the other comforted them or asked what happened"},
+ {id:'sorry',name:'Sorry Not Sorry',plain:"Does someone own their mistakes, or always defend them?",w:4,how:"Each time one person raises a hurt, I check if the other owned it ('my bad', 'you're right') or got defensive ('I said sorry na', 'not my fault'). Coming back later to own it still counts"},
+ {id:'fight',name:'Fight Club Rules',plain:"When you fight, does someone try to fix it or shut you out?",w:4,how:"For every argument I check who tried to fix it, who said 'I felt' instead of blaming, and who shut down with 'k' or 'whatever'"},
+ {id:'hype',name:'Hype Squad',plain:"Does someone get truly excited about your wins?",w:3,how:"Every time someone shares good news, I read the first reply. 'Omg congrats, tell me everything' wins. A flat 'nice' or silence doesn't"},
+ {id:'read',name:'Left On Read',plain:"Does someone actually answer when you ask them something?",w:3,how:"I check every question. A proper answer counts. A one-word answer, a day-late answer or having to ask again doesn't"},
+ {id:'curious',name:'Curiosity Spark',plain:"Does someone want to know about your day and your life?",w:3,how:"I count how often each person asks about the other's day, feelings and plans"},
+ {id:'flake',name:'Flake-O-Meter',plain:"Does someone keep the plans they make with you?",w:3,how:"I find plans made in the chat and count who cancelled, ran late or didn't show"},
+ {id:'guilt',name:'Guilt-Trip Gauge',plain:"Does someone use guilt to get their way?",w:3,how:"I count lines like 'if you loved me', 'after everything I've done' and 'do whatever you want'"},
+ {id:'bomb',name:'Love-Bomb Alarm',plain:"Did someone come on too strong, too soon?",w:2,how:"I look for huge lines like 'soulmate' or 'can't live without you' early in the chat, and for warmth that starts sky-high and then drops"},
+ {id:'warm',name:'Butterflies Meter',plain:"Does someone make you feel loved and appreciated?",w:2,how:"I count turns with love, missing you, compliments, thank-yous and 'we' or 'us'"},
+ {id:'dry',name:'Dry Texter Index',plain:"Does someone put real effort into their replies?",w:2,how:"Every time someone sends a long message, I check if the reply has real effort or is just 'ok'"},
+ {id:'chase',name:'Who Chases Who',plain:"Does someone start chats and make plans, or just wait for you?",w:2,how:"I count who starts the chat after a 6-hour break and who suggests plans"},
+ {id:'hotcold',name:'Hot & Cold',plain:"Does someone stay steady, or disappear and come back?",w:2,how:"I look at reply times for people who are instant one day and vanish the next. Slow but steady is fine, and sleep hours don't count"}
 ];
 const INC=['danger','leash','gaslight','eyeroll','guilt','bomb'];
 const WLAB={5:'Deal-Breaker',4:'Big Deal',3:'Matters',2:'Nice To Have'};
