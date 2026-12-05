@@ -15,7 +15,7 @@ h1{font-weight:900;font-size:clamp(36px,5.6vw,64px);line-height:1.02;letter-spac
 h2{font-size:clamp(24px,3vw,34px);font-weight:900;letter-spacing:-.03em;line-height:1.08;margin:0 0 8px;color:var(--acc);text-wrap:balance}
 h3{margin:0 0 8px;font-size:18px}
 .tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,3vw,40px);align-items:start}
-.card{background:var(--panel);border-radius:22px;padding:clamp(18px,2.6vw,28px)}
+.card{background:var(--panel);border-radius:20px;padding:clamp(18px,2.6vw,28px)}
 .card.w{background:var(--bg);border:1px solid var(--line)}
 .sticky{position:sticky;top:16px}
 .f{display:grid;gap:6px;margin-bottom:16px}
