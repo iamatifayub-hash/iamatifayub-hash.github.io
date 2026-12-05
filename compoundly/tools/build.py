@@ -13,10 +13,11 @@ TER={key(k):float(v['ter']) for k,v in terraw.items() if v['ter'] not in (None,'
 P=lambda s:dt.datetime.strptime(s,'%d-%m-%Y').date()
 TODAY=None;F={}
 for c,meta in picked.items():
-    j=json.load(open(f'{D}/hist/{c}.json'))
+    try: j=json.load(open(f'{D}/hist/{c}.json'))
+    except Exception: continue   # download failed for this fund, skip it this time
     s=sorted((P(x['date']),float(x['nav'])) for x in j.get('data',[]) if float(x['nav'])>0)
     if len(s)<60: continue
-    meta=dict(meta);meta['amc']=j['meta'].get('fund_house','').replace(' Mutual Fund','')
+    meta=dict(meta);meta['amc']=j.get('meta',{}).get('fund_house','').replace(' Mutual Fund','')
     F[c]=(meta,s)
 TODAY=max(s[-1][0] for _,s in F.values())
 F={c:v for c,v in F.items() if (TODAY-v[1][-1][0]).days<=20}   # drop dead / merged funds

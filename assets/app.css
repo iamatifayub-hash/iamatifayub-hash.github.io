@@ -1,13 +1,13 @@
-/* Pocket Apps shared style: deep purple, light purple, white and black, Ubuntu */
-:root{color-scheme:light dark;--deep:#2b0b5e;--bg:light-dark(#ffffff,#120726);--panel:light-dark(#ece3ff,#1f1140);--ink:light-dark(#111111,#f3eeff);--soft:light-dark(#4a4458,#c3b8dc);--line:light-dark(#d6c8f5,#3a2a63);--acc:light-dark(#2b0b5e,#c9b3ff);--mid:#8a74c9;--ok:light-dark(#1f7a45,#6fd39b);--okbg:light-dark(#e1f3e8,#13301f);--bad:light-dark(#a3122a,#ff8a9a);--badbg:light-dark(#fde6ea,#3a1220);--warn:light-dark(#8a5a00,#f0c060);--warnbg:light-dark(#fdf1d8,#33270f)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* Pocket Apps shared style: same dark purple background as the homepage, Ubuntu */
+:root{color-scheme:dark;--deep:#7c4dff;--bg:light-dark(#ffffff,#120726);--panel:light-dark(#ece3ff,rgba(25,8,58,.62));--ink:light-dark(#111111,#f3eeff);--soft:light-dark(#4a4458,#c3b8dc);--line:light-dark(#d6c8f5,#3a2a63);--acc:light-dark(#2b0b5e,#c9b3ff);--mid:#8a74c9;--ok:light-dark(#1f7a45,#6fd39b);--okbg:light-dark(#e1f3e8,#13301f);--bad:light-dark(#a3122a,#ff8a9a);--badbg:light-dark(#fde6ea,#3a1220);--warn:light-dark(#8a5a00,#f0c060);--warnbg:light-dark(#fdf1d8,#33270f)}
+:root[data-theme]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Ubuntu,system-ui,sans-serif;overflow-x:clip}
+body{background:radial-gradient(circle at 75% 25%,#2a0d63 0,#160538 45%,#0b011b 90%) fixed,#0b011b;color:var(--ink);font:16px/1.55 Ubuntu,system-ui,sans-serif;overflow-x:clip}
 a{color:var(--acc)}
 .band{padding-block:clamp(26px,4vw,56px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1180px;margin:0 auto}
-header.top{background:var(--deep);color:#fff;padding-bottom:clamp(26px,4vw,48px)}
+header.top{background:none;color:#fff;padding-bottom:clamp(26px,4vw,48px)}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
 .bar a{color:#e3d6ff;text-decoration:none;font-weight:500;min-height:44px;display:inline-flex;align-items:center}
 h1{font-weight:900;font-size:clamp(36px,5.6vw,64px);line-height:1.02;letter-spacing:-.035em;margin:0 0 12px;text-wrap:balance}
@@ -16,7 +16,7 @@ h2{font-size:clamp(24px,3vw,34px);font-weight:900;letter-spacing:-.03em;line-hei
 h3{margin:0 0 8px;font-size:18px}
 .tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,3vw,40px);align-items:start}
 .card{background:var(--panel);border-radius:20px;padding:clamp(18px,2.6vw,28px)}
-.card.w{background:var(--bg);border:1px solid var(--line)}
+.card.w{background:rgba(13,2,32,.45);border:1px solid var(--line)}
 .sticky{position:sticky;top:16px}
 .f{display:grid;gap:6px;margin-bottom:16px}
 .f>label,.lab{font-weight:500;font-size:15px}
@@ -52,7 +52,7 @@ ul.clean{list-style:none;padding:0;margin:0}
 ul.clean li{padding:6px 0 6px 26px;position:relative}
 ul.clean li::before{content:"";position:absolute;left:4px;top:14px;width:10px;height:10px;border-radius:3px;background:var(--mid)}
 .empty{color:var(--soft);text-align:center;padding:24px}
-footer.foot{background:var(--deep);color:#e3d6ff;font-size:14px;padding-block:24px}
+footer.foot{background:none;border-top:1px solid var(--line);color:#e3d6ff;font-size:14px;padding-block:24px}
 footer.foot a{color:#fff}
 @media(max-width:860px){.tool{grid-template-columns:1fr}.sticky{position:static}}
 @media(max-width:520px){.two,.three{grid-template-columns:1fr}}

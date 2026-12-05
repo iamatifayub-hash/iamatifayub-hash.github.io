@@ -1,7 +1,7 @@
 name: Compoundly data refresh
 on:
   schedule:
-    - cron: '37 20 * * *'   # every night, 2:07 am India time
+    - cron: '37 20 */3 * *'   # every 3 days, 2:07 am India time
   workflow_dispatch:
 permissions:
   contents: write

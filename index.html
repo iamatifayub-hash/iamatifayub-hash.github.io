@@ -415,7 +415,22 @@ footer a{color:var(--light)}
     </div>
   </div>
 
-  <div class="skhead rv"><h3>Skills</h3><span class="badge">5 Categories</span></div>
+</div></section>
+
+<section id="experience"><div class="wrap">
+  <div class="tag rv"><b>Professional Experience</b></div>
+  <h2 class="rv">Where I've Built</h2>
+  <p class="sub rv">I have worked across sectors, from food delivery and used cars to my own startup and fintech, and I love building teams, managing performance, fixing workflows and growing consumer and fintech businesses</p>
+  <div class="ecard rv">
+    <div class="ehead"><h3>Work Experience</h3><span class="badge">Consumer &amp; Fintech</span></div>
+  <div class="track rv" id="track"><div class="in"><div class="beam"></div></div></div>
+  <div class="panel rv">
+    <div class="pc" id="pc"></div>
+    <div class="pc metric" id="pm"></div>
+  </div>
+  </div>
+  <div class="ecard rv" style="margin-top:24px">
+    <div class="ehead"><h3>Skills</h3><span class="badge">5 Categories</span></div>
   <div class="skgrid">
     <div class="skc rv" style="--c1:#a77bff;--c2:#6d3fe0"><div class="ski">◆</div><h4>Strategy</h4><p>Where to play and how to win</p><ul><li>Business Strategy</li><li>Go-To-Market</li><li>P&amp;L Ownership</li><li>Market Expansion</li><li>Product Strategy</li></ul></div>
     <div class="skc rv" style="--c1:#d07bff;--c2:#9b3fc8"><div class="ski">●</div><h4>Leadership</h4><p>Building teams that hit targets</p><ul><li>Team Building 0 → 1</li><li>Hiring &amp; Talent</li><li>Performance Management</li><li>Incentive Design</li><li>Stakeholder Management</li></ul></div>
@@ -423,16 +438,6 @@ footer a{color:var(--light)}
     <div class="skc rv" style="--c1:#c9a8ff;--c2:#7c4dff"><div class="ski">■</div><h4>Data &amp; Growth</h4><p>Finding what users really do</p><ul><li>Data Analysis</li><li>User Centricity</li><li>Growth Marketing</li><li>Funnel Strategy</li><li>Channel Strategy</li></ul></div>
     <div class="skc rv" style="--c1:#f0b4ff;--c2:#a43fd8"><div class="ski">✦</div><h4>AI &amp; Building</h4><p>Turning ideas into live products</p><ul><li>Building With AI</li><li>Prompt Engineering</li><li>Rapid Prototyping</li><li>Shipping Web &amp; Mobile Apps</li></ul></div>
   </div>
-</div></section>
-
-<section id="experience"><div class="wrap">
-  <div class="tag rv"><b>Professional Experience</b></div>
-  <h2 class="rv">Where I've Built</h2>
-  <p class="sub rv">I have worked across sectors, from food delivery and used cars to my own startup and fintech, and I love building teams, managing performance, fixing workflows and growing consumer and fintech businesses</p>
-  <div class="track rv" id="track"><div class="in"><div class="beam"></div></div></div>
-  <div class="panel rv">
-    <div class="pc" id="pc"></div>
-    <div class="pc metric" id="pm"></div>
   </div>
 </div></section>
 
@@ -445,14 +450,16 @@ footer a{color:var(--light)}
 </div></section>
 
 <section id="contact"><div class="wrap">
+  <div class="big-cta rv" style="margin:0 0 36px">Let's Build<br><span>For India</span></div>
   <div class="tag rv"><b>Contact</b></div>
-  <div class="big-cta rv">Let's Build<br><span>For India</span></div>
   <p class="sub rv" style="margin-inline:auto">I am open to conversations about growth, operations, consumer tech and fintech</p>
-  <div class="cgrid">
+  <div class="ecard rv" style="max-width:880px;margin:44px auto 0">
+  <div class="cgrid" style="margin:0;max-width:none">
     <a class="cl rv" href="tel:+919844444205"><small>PHONE</small><b>+91 98444 44205</b><span>The best way to reach me</span></a>
     <a class="cl rv" href="mailto:iamatifayub@gmail.com"><small>EMAIL</small><b>Email ↗</b><span>iamatifayub@gmail.com</span></a>
     <a class="cl rv" href="https://www.linkedin.com/in/iamatifayub" target="_blank" rel="noopener"><small>PROFILE</small><b>LinkedIn ↗</b><span>My professional profile</span></a>
     <a class="cl rv" href="#projects"><small>PROJECTS</small><b>GitHub →</b><span>See all my projects</span></a>
+  </div>
   </div>
 </div></section>
 </main>
@@ -578,7 +585,7 @@ function show(i,first){
   const pc=$('#pc'),pm=$('#pm');
   const paint=()=>{
     pc.innerHTML=`<div class="when">${esc(j.when)} | ${esc(j.loc)}</div><h3>${esc(j.role)}</h3><div class="co"><img src="assets/logos/${j.logo}.png" alt="" width="30" height="30">${esc(j.co)}</div><ul>${j.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`;
-    pm.innerHTML=`<div class="tag" style="color:#ece3ff">Key Numbers</div><div class="kn">${j.k.map((k,x)=>`<div class="kb" style="--d:${x*120}ms"><b ${k[0]===null?'':`data-n="${k[0]}" data-pre="${k[1]}" data-suf="${k[2]}"`}>${esc(kv(k))}</b><span>${esc(k[3])}</span></div>`).join('')}</div><div class="ctrl"><button id="prev" aria-label="Previous role">←</button><button id="next" aria-label="Next role">→</button></div>`;
+    pm.innerHTML=`<div class="tag" style="color:#fff;font-weight:700">Key Numbers</div><div class="kn">${j.k.map((k,x)=>`<div class="kb" style="--d:${x*120}ms"><b ${k[0]===null?'':`data-n="${k[0]}" data-pre="${k[1]}" data-suf="${k[2]}"`}>${esc(kv(k))}</b><span>${esc(k[3])}</span></div>`).join('')}</div><div class="ctrl"><button id="prev" aria-label="Previous role">←</button><button id="next" aria-label="Next role">→</button></div>`;
     pm.querySelectorAll('[data-n]').forEach(count);
     $('#prev').onclick=()=>{show(cur-1);stopAuto()};$('#next').onclick=()=>{show(cur+1);stopAuto()};
     pc.classList.remove('swap');pm.classList.remove('swap');
