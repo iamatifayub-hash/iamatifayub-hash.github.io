@@ -336,15 +336,18 @@ footer a{color:var(--light)}
  .hstats b,.hstats b.word{font-size:28px;line-height:1.1;white-space:normal}
  .hstats b.word{font-size:24px;line-height:1.25}
  .hstats span{font-size:13px;margin-top:6px;line-height:1.4}
- #home{padding-bottom:110px}
- .cue{bottom:24px}
  /* phone polish: company icons get breathing room */
  .track .beam{top:24px}
  .orb .o{width:38px;height:38px}
  .orb .o img{width:30px;height:30px}
  .orb.on .o{transform:scale(1.06);box-shadow:0 0 0 3px rgba(167,123,255,.25),0 0 16px rgba(167,123,255,.6)}
  .orb .d{font-size:10px;line-height:1.35}
- section{padding-top:120px}
+ /* phone: sections hug their content, no big empty gaps */
+ html{scroll-snap-type:none}
+ section{min-height:0;padding:30px 0;scroll-margin-top:90px}
+ #home{padding-top:120px;padding-bottom:0;flex-direction:column;align-items:stretch}
+ #home .wrap{min-height:0}
+ .cue{position:static;transform:none;width:max-content;margin:30px auto 0}
 }
 @media (max-width:380px){.links a{padding:7px 5px;font-size:11px;letter-spacing:.03em}}
 @media (hover:none){.peek{display:none}}
