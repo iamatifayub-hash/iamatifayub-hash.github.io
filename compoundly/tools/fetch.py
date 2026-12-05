@@ -1,3 +1,4 @@
+import time
 # Step 1: pick funds from AMFI list, download full NAV history from mfapi
 import re,json,os,sys,urllib.request,concurrent.futures as cf
 D=sys.argv[1]
@@ -28,11 +29,11 @@ os.makedirs(f'{D}/hist',exist_ok=True)
 def get(c):
     f=f'{D}/hist/{c}.json'
     if os.path.exists(f): return
-    for i in range(4):
+    for i in range(6):
         try:
             j=json.load(urllib.request.urlopen(f'https://api.mfapi.in/mf/{c}',timeout=60))
             json.dump(j,open(f,'w'));return
-        except Exception as e: err=e
+        except Exception as e: err=e;time.sleep(3*2**i)   # wait longer each time if the site says slow down
     print('fail',c,err)
-with cf.ThreadPoolExecutor(12) as ex: list(ex.map(get,funds))
+with cf.ThreadPoolExecutor(4) as ex: list(ex.map(get,funds))
 json.dump(funds,open(f'{D}/picked.json','w'))
