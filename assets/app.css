@@ -1,5 +1,5 @@
 /* Pocket Apps shared style: same dark purple background as the homepage, Ubuntu */
-:root{--gap:clamp(48px,6vw,80px);color-scheme:dark;--deep:#7c4dff;--bg:light-dark(#ffffff,#120726);--panel:light-dark(#ece3ff,rgba(25,8,58,.62));--ink:light-dark(#111111,#f3eeff);--soft:light-dark(#4a4458,#c3b8dc);--line:light-dark(#d6c8f5,#3a2a63);--acc:light-dark(#2b0b5e,#c9b3ff);--mid:#8a74c9;--ok:light-dark(#1f7a45,#6fd39b);--okbg:light-dark(#e1f3e8,#13301f);--bad:light-dark(#a3122a,#ff8a9a);--badbg:light-dark(#fde6ea,#3a1220);--warn:light-dark(#8a5a00,#f0c060);--warnbg:light-dark(#fdf1d8,#33270f)}
+:root{--gap:clamp(40px,4.5vw,56px);--in:clamp(20px,2.2vw,28px);color-scheme:dark;--deep:#7c4dff;--bg:light-dark(#ffffff,#120726);--panel:light-dark(#ece3ff,rgba(25,8,58,.62));--ink:light-dark(#111111,#f3eeff);--soft:light-dark(#4a4458,#c3b8dc);--line:light-dark(#d6c8f5,#3a2a63);--acc:light-dark(#2b0b5e,#c9b3ff);--mid:#8a74c9;--ok:light-dark(#1f7a45,#6fd39b);--okbg:light-dark(#e1f3e8,#13301f);--bad:light-dark(#a3122a,#ff8a9a);--badbg:light-dark(#fde6ea,#3a1220);--warn:light-dark(#8a5a00,#f0c060);--warnbg:light-dark(#fdf1d8,#33270f)}
 :root[data-theme]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -59,3 +59,4 @@ footer.foot a{color:#fff}
 
 /* one gap between all sections */
 .band .wrap>:first-child{margin-top:0}.band .wrap>:last-child,.band .wrap>*>:last-child{margin-bottom:0}
+.grid,.two,.three,.tool{gap:var(--in)}

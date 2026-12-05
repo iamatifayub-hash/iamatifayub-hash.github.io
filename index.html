@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&family=Ubuntu+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--gap:clamp(48px,6vw,80px);--lead:clamp(28px,3.5vw,40px);--bg:#0d0220;--white:#fff;--light:#dccbff;--muted:#a593cf;--dim:#6f5f9a;--acc:#a77bff;--acc2:#7c4dff;--line:rgba(220,203,255,.14);--card:rgba(25,8,58,.62);--mono:"Ubuntu Mono",ui-monospace,monospace}
+:root{--gap:clamp(40px,4.5vw,56px);--lead:var(--gap);--in:clamp(20px,2.2vw,28px);--bg:#0d0220;--white:#fff;--light:#dccbff;--muted:#a593cf;--dim:#6f5f9a;--acc:#a77bff;--acc2:#7c4dff;--line:rgba(220,203,255,.14);--card:rgba(25,8,58,.62);--mono:"Ubuntu Mono",ui-monospace,monospace}
 *{box-sizing:border-box}
 html{background:var(--bg);scroll-behavior:smooth;scroll-snap-type:y proximity;overflow-x:clip}
 body{margin:0;font:17px/1.6 Ubuntu,system-ui,sans-serif;color:var(--white);-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -363,10 +363,14 @@ section:not(#home){min-height:0;padding:calc(var(--gap)/2) 0;scroll-margin-top:9
 #home{padding-bottom:calc(var(--gap)/2)}
 .sub+.ecard,.acad,.tiles{margin-top:var(--lead)}
 .ptop{row-gap:var(--lead)}
-.ecard+.ecard{margin-top:24px!important}
+.ecard+.ecard{margin-top:var(--gap)!important}
 .ecard .track{margin-top:0}
-.ehead{margin-bottom:24px}
+.ehead{margin-bottom:var(--in);padding-bottom:var(--in)}
+.ecard{padding:var(--in)!important}
+.skgrid,.tiles,.panel,.cgrid,.acad-row{gap:var(--in)!important}
+.panel{margin-top:var(--in)!important}
 @media (max-width:980px){#home .cue{display:none}}
+footer{padding-top:calc(var(--gap)/2)!important}
 </style>
 </head>
 <body>
