@@ -60,3 +60,7 @@ footer.foot a{color:#fff}
 /* one gap between all sections */
 .band .wrap>:first-child{margin-top:0}.band .wrap>:last-child,.band .wrap>*>:last-child{margin-bottom:0}
 .grid,.two,.three,.tool{gap:var(--in)}
+.card>:last-child,.card>.f:last-child{margin-bottom:0}.card>:first-child{margin-top:0}
+.status:empty{display:none}
+ul.clean li:first-child{padding-top:0}ul.clean li:first-child::before{top:8px}ul.clean li:last-child{padding-bottom:0}
+.card,.plan,.item{text-box:trim-both cap alphabetic}
