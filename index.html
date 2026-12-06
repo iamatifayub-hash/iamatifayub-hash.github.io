@@ -500,7 +500,7 @@ footer::before{max-width:1200px;margin:0 auto var(--gap)}
 
 <section id="projects"><div class="wrap">
   <div class="ptop">
-    <div><div class="tag rv"><b>Projects</b></div><h2 class="rv">What I'm Building</h2><p class="sub rv">I am building 9 apps that each solve one everyday problem, from money and insurance to dating, travel, jobs and food</p></div>
+    <div><div class="tag rv"><b>Projects</b></div><h2 class="rv">What I'm Building</h2><p class="sub rv">I am building 10 apps that each solve one everyday problem, from money and insurance to dating, travel, jobs, food and faith</p></div>
     <div class="filters rv" id="filters" role="group" aria-label="Filter projects"></div>
   </div>
   <div class="tiles" id="rows"></div>
@@ -667,9 +667,10 @@ const P=[
 ['Nikal Chalo','Travel','','Short trips from your city with a day by day plan and a rough cost'],
 ['Folio Forge','Career','resume-to-website/','Turn your resume into a live personal website on GitHub, automatically'],
 ['Open Role','Career','','Find job openings that match your skills'],
+['Guidance From The Light Of Holy Books','Faith','','Pick a topic or ask your question and see what the Quran and Hadith say, in simple words with the exact text'],
 ['Food By Mood','Food','food-by-mood/','Tell your AI bot your mood and it picks a dish and a restaurant you will love']
 ];
-const CATS=['All','Money','Love','Career','Travel','Astrology','Food'];let cat='All';
+const CATS=['All','Money','Love','Career','Travel','Astrology','Food','Faith'];let cat='All';
 $('#filters').innerHTML=CATS.map(c=>`<button data-c="${c}" aria-pressed="${c===cat}">${c}</button>`).join('');
 const slug=p=>p[2].replace('/','');
 function rows(){
